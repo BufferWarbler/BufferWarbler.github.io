@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipfarm — login callback</title>
+<style>
+  body { margin:0; background:#101014; color:#e8e8ea; font:17px/1.6 system-ui, sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:64px 24px; }
+  h1 { font-size:26px; }
+  p { color:#b9b9c2; }
+  code, textarea { background:#17171d; border:1px solid #2c2c35; border-radius:8px; color:#FFE700; }
+  textarea { width:100%; box-sizing:border-box; padding:10px; font:14px/1.4 monospace; min-height:80px; }
+  button { background:#FFE700; color:#101014; border:0; border-radius:8px;
+           padding:10px 18px; font:inherit; font-weight:700; cursor:pointer; margin-top:10px; }
+  .ok { color:#6fdc8c; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Clipfarm login</h1>
+  <p id="msg">Copy the URL below and paste it into the terminal where
+  <code>&nbsp;clipfarm tiktok-login --manual&nbsp;</code> is waiting:</p>
+  <textarea id="u" readonly></textarea>
+  <button onclick="navigator.clipboard.writeText(document.getElementById('u').value).then(()=>{document.getElementById('msg').innerHTML='<span class=ok>Copied ✔</span> — now paste it into the terminal.'})">Copy URL</button>
+</main>
+<script>
+  document.getElementById('u').value = window.location.href;
+  if (!window.location.search.includes('code=')) {
+    document.getElementById('msg').textContent =
+      'No authorization code in this URL — start the login from the terminal first.';
+  }
+</script>
+</body>
+</html>
